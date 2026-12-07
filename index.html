@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Método WAVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: sales page, dark editorial cinema, confident and direct
+   IDEA   a film's dark title card meeting a phone screen: the product IS the video being made
+   PICTURE a phone that plays the method live: prompt, cena gerada, edição, post com carrinho
+   COLOUR near-black ground, bone ink, one hot red for action, soft red glow
+   TYPE   DM Serif Display for headlines + Inter for everything else
+   LAYOUT laptop: headline left, phone right; phone: title, phone, CTA; sticky buy bar on phone */
+:root{color-scheme:dark;--bg:#0b0b0e;--bg2:#131318;--card:#17171d;--line:#2a2a33;--ink:#f2eee7;--mute:#a7a3ad;--red:#e3202d;--red2:#ff4b55;--ok:#3ad28a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,74px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.red{color:var(--red2)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #e3202d33;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #e3202d00}}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#cfcbd3;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -10px #e3202daa;transition:transform .15s,background .15s}
+.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);background:#0b0b0ecc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;text-decoration:none}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);font-family:"DM Serif Display",serif;font-size:18px;font-weight:400}
+nav .btn{min-height:44px;padding:0 18px;font-size:13px}
+/* hero */
+.hero{background:radial-gradient(70% 60% at 80% 40%,#e3202d2a,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{margin:18px 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);font-size:14px;font-weight:600}
+.chips svg{width:16px;height:16px;color:var(--red2)}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.price small{display:block;color:var(--mute);font-size:13px}
+.price s{color:var(--mute)}
+.price strong{font-family:"DM Serif Display",serif;font-size:40px;font-weight:400;line-height:1}
+.safe{margin-top:14px;font-size:14px;color:var(--mute)}
+/* phone */
+.stage{display:grid;justify-items:center;gap:16px}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/19;border-radius:44px;padding:10px;background:linear-gradient(150deg,#3a3a44,#111116 40%,#2b2b33);box-shadow:0 40px 80px -30px #000,0 0 0 1px #45454f inset}
+.scr{position:relative;height:100%;border-radius:35px;overflow:hidden;background:#000}
+.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:34%;height:24px;border-radius:20px;background:#000;z-index:5}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc svg{width:100%;height:100%;display:block}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:12px;bottom:14px;z-index:6;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#000a;color:#fff;cursor:pointer}
+.snd svg{width:22px;height:22px}
+.chat{position:absolute;inset:0;padding:54px 14px 14px;background:#16161b;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.chat .me{align-self:flex-end;max-width:88%;background:#2a2a33;border-radius:16px 16px 4px 16px;padding:10px 12px}
+.chat .ai{max-width:92%;background:#0f0f13;border:1px solid #2a2a33;border-radius:16px 16px 16px 4px;padding:10px 12px;color:#d8d4dd}
+.chat .ai b{color:var(--red2)}
+.cur::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--red2)}
+@keyframes blink{50%{opacity:0}}
+.ov{position:absolute;left:12px;right:12px;font-size:12px;font-weight:700}
+.cap{bottom:96px;text-align:center;font-size:17px;font-weight:800;color:#fff;text-shadow:0 2px 0 #000,0 0 10px #000}
+.cap em{font-style:normal;background:var(--red);padding:0 6px;border-radius:4px}
+.tl{bottom:12px;display:grid;gap:5px;background:#0d0d11ee;border-radius:12px;padding:8px}
+.tl div{height:10px;border-radius:3px}
+.prod{bottom:14px;display:flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:12px;padding:8px}
+.prod span{width:38px;height:38px;border-radius:8px;background:#1d1d22;flex:none}
+.prod p{margin:0;line-height:1.25;flex:1}
+.prod small{display:block;color:#e3202d;font-size:13px}
+.prod button{border:0;background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:8px 10px;font-size:12px}
+.side{position:absolute;right:10px;bottom:90px;display:grid;gap:14px;justify-items:center;color:#fff;font-size:11px;font-weight:700}
+.side div{display:grid;justify-items:center;gap:2px}
+.side svg{width:28px;height:28px}
+.lab{top:46px;left:12px;right:auto;background:#000a;color:#fff;border:1px solid #fff3;border-radius:8px;padding:5px 9px;letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:min(340px,100%)}
+.steps button{min-height:44px;padding:0 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font:600 14px Inter,sans-serif;cursor:pointer;position:relative;overflow:hidden}
+.steps button.on{color:#fff;border-color:var(--red)}
+.steps button.on::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--red);animation:fill 3.4s linear forwards}
+.steps button:focus-visible{outline:2px solid #fff}
+@keyframes fill{from{width:0}to{width:100%}}
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--line);background:var(--red);color:#fff}
+.tick div{display:flex;width:max-content;animation:roll 28s linear infinite}
+.tick span{padding:14px 26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px;white-space:nowrap}
+.tick span::after{content:"✦";margin-left:52px;opacity:.6}
+@keyframes roll{to{transform:translateX(-50%)}}
+.res .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.res figure{margin:0;position:relative}
+.res img{display:block;width:100%;max-height:640px;object-fit:cover;object-position:center 40%;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px -30px #000}
+.res figcaption{position:absolute;left:14px;top:14px;background:#000b;border:1px solid #fff3;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 18px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stats strong{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap}
+.stats span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+.stats div:first-child{border-color:#e3202d88;background:linear-gradient(160deg,#e3202d26,var(--card) 70%)}
+@media(max-width:820px){.res .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats div:first-child{grid-column:1/-1}}
+/* sections */
+.head{display:grid;gap:14px;max-width:720px;margin-bottom:36px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-family:Inter,sans-serif;font-size:19px;font-weight:700;letter-spacing:0;margin:14px 0 6px}
+.card p{margin:0;color:var(--mute)}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#e3202d1f;color:var(--red2)}
+.ico svg{width:24px;height:24px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.vs ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.vs li{display:flex;gap:10px;align-items:flex-start}
+.vs li b{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;margin-top:1px}
+.no li b{background:#3a3a44;color:#bbb}
+.yes{border-color:#e3202d88;background:linear-gradient(160deg,#e3202d22,var(--card) 60%)}
+.yes li b{background:var(--red);color:#fff}
+.vs h3{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:n}
+.flow .card{position:relative}
+.flow .card::before{counter-increment:n;content:counter(n);font-family:"DM Serif Display",serif;font-size:56px;line-height:1;color:var(--red2)}
+.flow em{display:block;margin-top:10px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.mods{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px}
+details[open]{border-color:#e3202d77}
+summary{display:flex;align-items:center;gap:16px;padding:18px 20px;cursor:pointer;list-style:none;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px;color:var(--red2);width:36px;flex:none}
+summary .t{flex:1}
+summary::after{content:"+";font-size:24px;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details>div{padding:0 20px 20px 72px;color:var(--mute)}
+details ul{margin:0;padding-left:18px}
+.offer{background:radial-gradient(60% 80% at 50% 0%,#e3202d33,transparent 70%),var(--bg2)}
+.box{max-width:760px;margin:0 auto;background:var(--card);border:1px solid #e3202d88;border-radius:26px;padding:clamp(24px,4vw,44px);display:grid;gap:22px;text-align:center}
+.box ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left}
+.box li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.box li span:last-child{color:var(--mute);white-space:nowrap}
+.big{font-family:"DM Serif Display",serif;font-size:clamp(64px,10vw,96px);line-height:1}
+.big small{font-size:.4em}
+.box .btn{width:100%;min-height:64px;font-size:18px}
+.guar{display:flex;gap:16px;align-items:center;text-align:left;background:#0f0f13;border-radius:16px;padding:16px}
+.guar b{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--red2);font-family:"DM Serif Display",serif;font-size:28px;font-weight:400;color:var(--red2)}
+.guar p{margin:0;color:var(--mute);font-size:15px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details>div{padding-left:20px}
+.end{text-align:center}
+.end h2{max-width:760px;margin:0 auto 24px}
+footer{padding:32px max(5vw,18px) 110px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+footer p{max-width:760px;margin:6px auto}
+.note{font-size:13px;color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#0b0b0ef2;border-top:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .3s}
+.bar.show{transform:none}
+.bar p{margin:0;line-height:1.2;font-size:13px;color:var(--mute)}
+.bar strong{display:block;font-size:20px;color:var(--ink)}
+.bar .btn{flex:1;min-height:50px;padding:0 12px;font-size:14px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:2}.grid3{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}.bar{display:flex}nav .btn{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}details>div{padding-left:20px}.buy .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#topo"><b>W</b>Método WAVE</a>
+  <a class="btn" href="#oferta">Quero entrar</a>
+</nav>
+
+<header class="hero band" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Método WAVE</span>
+      <h1>Vídeos com IA que vendem no TikTok Shop, <span class="red">sem aparecer e sem falar.</span></h1>
+      <p class="lead">O passo a passo completo para criar vídeos com inteligência artificial, crescer sua conta do zero e postar todos os dias com o objetivo de faturar até R$10 mil por mês.</p>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Sem mostrar o rosto</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Sem gravar a voz</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>Do zero, pelo celular</li>
+      </ul>
+      <div class="buy">
+        <a class="btn" href="#oferta">Quero meu acesso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="price"><small>de <s>R$197</s> por</small><strong>R$97</strong></div>
+      </div>
+      <p class="safe">Acesso vitalício · Garantia de 7 dias · Pagamento seguro</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" aria-label="Demonstração do método em um celular">
+        <div class="scr">
+          <div class="notch"></div>
+          <video id="vid" src="demo%202.mp4" poster="poster%202.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <div class="ov lab">Demonstração</div>
+          <button class="snd" id="snd" type="button" aria-label="Ativar som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sw" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<div class="tick" aria-hidden="true"><div>
+  <span>Sem aparecer</span><span>Sem falar</span><span>Vídeos com IA</span><span>TikTok Shop</span><span>Crescimento de conta</span><span>Passo a passo</span>
+  <span>Sem aparecer</span><span>Sem falar</span><span>Vídeos com IA</span><span>TikTok Shop</span><span>Crescimento de conta</span><span>Passo a passo</span>
+</div></div>
+
+<section class="band res">
+  <div class="wrap">
+    <figure><img src="resultado%202.jpg" alt="Painel de afiliado do TikTok Shop mostrando R$ 10 mil em GMV atribuído, 268 itens vendidos e R$ 1.147 de comissão estimada" loading="lazy"><figcaption>Meu painel real</figcaption></figure>
+    <div>
+      <span class="tag"><i></i>Meu resultado</span>
+      <h2 style="margin-top:14px">R$ 1.147 de comissão <span class="red">em um único dia.</span></h2>
+      <p class="lead">Esse é o meu painel de afiliado no TikTok Shop, com o resultado de apenas um dia: R$ 10 mil em vendas geradas e mais de mil reais de comissão no meu bolso. Todos os vídeos foram feitos com o mesmo método que eu ensino no curso: IA, legenda e edição, sem mostrar o rosto e sem falar.</p>
+      <div class="stats">
+        <div><strong>R$ 1.147</strong><span>de comissão em apenas 1 dia</span></div>
+        <div><strong>268</strong><span>itens vendidos no dia</span></div>
+        <div><strong>R$ 10 mil</strong><span>em vendas no dia (GMV)</span></div>
+      </div>
+      <a class="btn buylink" href="#oferta">Quero aprender o método</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="tag">Pra quem é</span><h2>Se alguma dessas travas é sua, <span class="red">o curso resolve.</span></h2></div>
+    <div class="grid3">
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6M3 3l18 18"/></svg></span><h3>Vergonha de aparecer</h3><p>A IA cria as cenas. Você nunca precisa mostrar o rosto nem contratar modelo.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg></span><h3>Não quer gravar a voz</h3><p>Legendas que prendem e voz de IA natural. Zero gravação de áudio.</p></div>
+      <div class="card"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Conta parada</h3><p>Estratégia de ganchos, frequência e nicho para sair do zero e ganhar alcance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="head"><span class="tag">A diferença</span><h2>Tentando sozinho <span class="red">x</span> com o método.</h2></div>
+    <div class="vs">
+      <div class="card no"><h3>Sem método</h3><ul>
+        <li><b>✕</b>Horas procurando imagem e vídeo pronto</li>
+        <li><b>✕</b>Prompt genérico, vídeo com cara de robô</li>
+        <li><b>✕</b>Posta sem estratégia e o alcance não vem</li>
+        <li><b>✕</b>Escolhe produto no chute</li>
+      </ul></div>
+      <div class="card yes"><h3>Com o método</h3><ul>
+        <li><b>✓</b>Cenas geradas por IA em minutos</li>
+        <li><b>✓</b>Prompts prontos para copiar e adaptar</li>
+        <li><b>✓</b>Rotina de postagem para crescer a conta</li>
+        <li><b>✓</b>Critérios claros para escolher o que vende</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><span class="tag">Como funciona</span><h2>Do prompt à venda <span class="red">em quatro etapas.</span></h2><p class="lead">Cada ferramenta tem um papel. Você aprende como elas trabalham juntas para repetir o processo todo dia.</p></div>
+    <div class="flow">
+      <div class="card"><h3>Escolha o produto</h3><p>Ache no TikTok Shop o que já está vendendo e tem boa comissão.</p><em>TikTok Shop</em></div>
+      <div class="card"><h3>Escreva o prompt</h3><p>Transforme o produto em uma cena que prende nos 2 primeiros segundos.</p><em>ChatGPT</em></div>
+      <div class="card"><h3>Gere a cena</h3><p>Crie o vídeo vertical com IA, sem câmera e sem modelo.</p><em>Google Flow</em></div>
+      <div class="card"><h3>Edite e poste</h3><p>Legenda, voz de IA, ritmo e o produto vinculado no post.</p><em>CapCut</em></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band offer" id="oferta">
+  <div class="box">
+    <span class="tag" style="justify-content:center"><i></i>Acesso imediato</span>
+    <h2>Tudo que você recebe hoje</h2>
+    <ul>
+      <li><span>Curso completo em 8 módulos</span><span>R$197</span></li>
+      <li><span>Bônus: pack de prompts prontos</span><span>R$47</span></li>
+      <li><span>Bônus: lista de produtos para começar</span><span>R$37</span></li>
+      <li><span>Bônus: modelos de legenda e ganchos</span><span>R$27</span></li>
+    </ul>
+    <div><p class="note" style="margin:0">Total <s>R$308</s> · hoje por apenas</p><div class="big"><small>R$</small>97</div><p class="note" style="margin:4px 0 0">ou 12x de R$9,74 no cartão</p></div>
+    <a class="btn buylink" href="#oferta">Garantir meu acesso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="guar"><b>7</b><p><strong style="color:var(--ink)">Garantia incondicional de 7 dias.</strong> Se não gostar, peça o reembolso dentro do prazo e recebe 100% do valor de volta.</p></div>
+    <p class="note" style="margin:0">Preço, parcelamento e bônus são uma sugestão de exemplo: ajuste antes de divulgar.</p>
+  </div>
+</section>
+
+
+<section class="band end" style="background:var(--bg2)">
+  <h2>Seu próximo vídeo pode estar pronto <span class="red">hoje, sem você aparecer.</span></h2>
+  <a class="btn buylink" href="#oferta">Quero começar agora</a>
+</section>
+
+<footer>
+  <p>Método WAVE · Curso online</p>
+  <p>Os resultados dependem da dedicação e da execução de cada aluno. Valores como R$10 mil por mês são uma meta possível, não uma promessa de ganho. Este curso não é afiliado ao TikTok.</p>
+</footer>
+
+<div class="bar" id="bar"><p>Acesso completo<strong>R$97</strong></p><a class="btn buylink" href="#oferta">Garantir acesso</a></div>
+
+<script>
+{
+const CHECKOUT = ""; // cole aqui o link do checkout (Cakto, Kiwify, Hotmart...)
+if (CHECKOUT) document.querySelectorAll('.buylink').forEach(a => { a.href = CHECKOUT; a.target = "_blank"; a.rel = "noopener"; });
+
+const vid = document.getElementById('vid'), snd = document.getElementById('snd');
+snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {}); document.getElementById('sw').style.display = vid.muted ? '' : 'none'; snd.setAttribute('aria-label', vid.muted ? 'Ativar som' : 'Desativar som'); });
+
+const bar = document.getElementById('bar');
+const hero = document.querySelector('.hero .buy');
+const offer = document.getElementById('oferta');
+let heroOut = false, offerIn = false;
+const upd = () => bar.classList.toggle('show', heroOut && !offerIn);
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.target === hero) heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; else offerIn = e.isIntersecting; }); upd(); });
+io.observe(hero); io.observe(offer);
+}
+</script>
+</body>
+</html>
